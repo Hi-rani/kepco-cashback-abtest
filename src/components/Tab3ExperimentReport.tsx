@@ -39,7 +39,13 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-export function Tab3ExperimentReport() {
+interface Tab3ExperimentReportProps {
+  presentationMode?: boolean;
+}
+
+export function Tab3ExperimentReport({
+  presentationMode = false,
+}: Tab3ExperimentReportProps) {
   const [scope, setScope] = useState<DataScopeFilter>('pretest');
   const [liveSessions, setLiveSessions] = useState<ExperimentSessionRecord[]>(
     () => loadLiveExperimentSessions()
@@ -280,7 +286,11 @@ export function Tab3ExperimentReport() {
               {metrics.avgA.toFixed(1)}초
             </span>
             <span className="text-slate-400">→</span>
-            <span className="tabular-nums text-3xl font-extrabold tracking-tight text-[#0052A4]">
+            <span
+              className={`tabular-nums font-extrabold tracking-tight text-[#0052A4] ${
+                presentationMode ? 'text-4xl sm:text-5xl' : 'text-3xl'
+              }`}
+            >
               {metrics.avgB.toFixed(1)}초
             </span>
           </div>
@@ -312,7 +322,11 @@ export function Tab3ExperimentReport() {
               {metrics.accA}%
             </span>
             <span className="text-slate-400">→</span>
-            <span className="tabular-nums text-3xl font-extrabold tracking-tight text-[#10B981]">
+            <span
+              className={`tabular-nums font-extrabold tracking-tight text-[#10B981] ${
+                presentationMode ? 'text-4xl sm:text-5xl' : 'text-3xl'
+              }`}
+            >
               {metrics.accB}%
             </span>
           </div>
@@ -344,7 +358,11 @@ export function Tab3ExperimentReport() {
               {metrics.ratingA.toFixed(1)}점
             </span>
             <span className="text-slate-400">→</span>
-            <span className="tabular-nums text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            <span
+              className={`tabular-nums font-extrabold tracking-tight text-[#0F172A] ${
+                presentationMode ? 'text-4xl sm:text-5xl' : 'text-3xl'
+              }`}
+            >
               {metrics.ratingB.toFixed(1)}점
             </span>
           </div>
@@ -397,7 +415,11 @@ export function Tab3ExperimentReport() {
                 />
                 <XAxis
                   dataKey="participantLabel"
-                  tick={{ fill: '#0F172A', fontSize: 11, fontWeight: 600 }}
+                  tick={{
+                    fill: '#0F172A',
+                    fontSize: presentationMode ? 13 : 11,
+                    fontWeight: 600,
+                  }}
                   axisLine={false}
                   tickLine={false}
                 />

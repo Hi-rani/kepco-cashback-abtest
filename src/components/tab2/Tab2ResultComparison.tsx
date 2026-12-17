@@ -12,6 +12,7 @@ import {
   Check,
   Send,
   BarChart3,
+  LayoutDashboard,
 } from 'lucide-react';
 import {
   AB_MISSION_SCENARIO,
@@ -30,9 +31,11 @@ interface Tab2ResultComparisonProps {
   resultB: VariantRatedResult;
   savedRecord: ExperimentSessionRecord | null;
   webhookStatus: WebhookPostResult | null;
+  isCleanTestMode?: boolean;
   onRestart: () => void;
   onSwitchToCompareMode: () => void;
   onGoToTab3?: () => void;
+  onExitTestMode?: () => void;
 }
 
 export function Tab2ResultComparison({
@@ -41,9 +44,11 @@ export function Tab2ResultComparison({
   resultB,
   savedRecord,
   webhookStatus,
+  isCleanTestMode = false,
   onRestart,
   onSwitchToCompareMode,
   onGoToTab3,
+  onExitTestMode,
 }: Tab2ResultComparisonProps) {
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
 
@@ -297,7 +302,7 @@ export function Tab2ResultComparison({
         {/* 하단 액션 버튼 */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
           <div className="text-xs text-slate-500">
-            * 방금 완료된 실험 결과는 현재 기기 <code className="font-mono">localStorage</code>에 즉시 저장되어 Tab 3 리포트에 실시간 합산됩니다.
+            * 방금 완료된 실험 결과는 현재 기기 <code className="font-mono">localStorage</code>에 즉시 저장됩니다.
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -306,25 +311,38 @@ export function Tab2ResultComparison({
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] transition-colors hover:bg-slate-50 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>새 참여자로 다시 테스트</span>
+              <span>다시 테스트하기</span>
             </button>
-            <button
-              type="button"
-              onClick={onSwitchToCompareMode}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#0052A4]/30 bg-[#0052A4]/5 px-3.5 py-2 text-xs font-bold text-[#0052A4] transition-colors hover:bg-[#0052A4]/10 cursor-pointer"
-            >
-              <Columns2 className="h-3.5 w-3.5" />
-              <span>50:50 비교 보기</span>
-            </button>
-            {onGoToTab3 && (
+            {isCleanTestMode && onExitTestMode ? (
               <button
                 type="button"
-                onClick={onGoToTab3}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0052A4] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#004182] cursor-pointer"
+                onClick={onExitTestMode}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0052A4] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#004182] cursor-pointer"
               >
-                <BarChart3 className="h-3.5 w-3.5" />
-                <span>Tab 3 실시간 결과 보기</span>
+                <LayoutDashboard className="h-3.5 w-3.5" />
+                <span>전체 분석 대시보드 구경하기</span>
               </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={onSwitchToCompareMode}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#0052A4]/30 bg-[#0052A4]/5 px-3.5 py-2 text-xs font-bold text-[#0052A4] transition-colors hover:bg-[#0052A4]/10 cursor-pointer"
+                >
+                  <Columns2 className="h-3.5 w-3.5" />
+                  <span>50:50 비교 보기</span>
+                </button>
+                {onGoToTab3 && (
+                  <button
+                    type="button"
+                    onClick={onGoToTab3}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#0052A4] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#004182] cursor-pointer"
+                  >
+                    <BarChart3 className="h-3.5 w-3.5" />
+                    <span>Tab 3 실시간 결과 보기</span>
+                  </button>
+                )}
+              </>
             )}
           </div>
         </div>

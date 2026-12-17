@@ -2,30 +2,20 @@ import { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { X, Copy, Check, ExternalLink, Smartphone, RotateCcw } from 'lucide-react';
 import { PRESENTATION_CONFIG } from '../data/analysisData';
+import { buildTestModeUrl } from './Header';
 
 interface QrModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-function buildLiveExperimentQrUrl(): string {
-  if (typeof window === 'undefined') {
-    return `${PRESENTATION_CONFIG.defaultQrUrl}/?tab=tab2&mode=experiment#tab2`;
-  }
-  const url = new URL(window.location.href);
-  url.searchParams.set('tab', 'tab2');
-  url.searchParams.set('mode', 'experiment');
-  url.hash = 'tab2';
-  return url.toString();
-}
-
 export function QrModal({ isOpen, onClose }: QrModalProps) {
-  const [qrUrl, setQrUrl] = useState<string>(() => buildLiveExperimentQrUrl());
+  const [qrUrl, setQrUrl] = useState<string>(() => buildTestModeUrl());
   const [copied, setCopied] = useState<boolean>(false);
 
   useEffect(() => {
     if (isOpen) {
-      setQrUrl(buildLiveExperimentQrUrl());
+      setQrUrl(buildTestModeUrl());
     }
   }, [isOpen]);
 
@@ -66,7 +56,7 @@ export function QrModal({ isOpen, onClose }: QrModalProps) {
                 {PRESENTATION_CONFIG.qrTitle}
               </h2>
               <p className="text-xs text-slate-500">
-                스캔 시 Tab 2 실제 실험 참여 모드로 바로 진입합니다
+                스캔 시 스포일러 없는 피험자 전용(?mode=test) 화면으로 진입
               </p>
             </div>
           </div>
@@ -81,14 +71,15 @@ export function QrModal({ isOpen, onClose }: QrModalProps) {
         </div>
 
         <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
-          {PRESENTATION_CONFIG.qrDescription}
+          발표 중 청중이나 사전 실험 참여자가 스캔하면, 상단 탭·통계 스포일러
+          없이 모바일 전용 A/B 교차 실험 화면으로 바로 연결됩니다.
         </p>
 
         {/* 큼직한 QR 코드 영역 */}
         <div className="mt-4 flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-6">
           <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
             <QRCodeSVG
-              value={qrUrl || buildLiveExperimentQrUrl()}
+              value={qrUrl || buildTestModeUrl()}
               size={220}
               bgColor="#FFFFFF"
               fgColor="#0F172A"
@@ -96,7 +87,7 @@ export function QrModal({ isOpen, onClose }: QrModalProps) {
             />
           </div>
           <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/10 px-3 py-1 text-xs font-semibold text-[#047857]">
-            LIVE · 스캔 즉시 Tab 2 A/B 교차 실험 시작
+            CLEAN TEST MODE · ?mode=test 직행 QR
           </span>
         </div>
 
@@ -107,11 +98,11 @@ export function QrModal({ isOpen, onClose }: QrModalProps) {
               htmlFor="qr-target-url"
               className="block text-xs font-semibold text-slate-600"
             >
-              연결 URL (현재 접속 주소 + Tab 2 직행 파라미터)
+              연결 URL (?mode=test 자동 포함)
             </label>
             <button
               type="button"
-              onClick={() => setQrUrl(buildLiveExperimentQrUrl())}
+              onClick={() => setQrUrl(buildTestModeUrl())}
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052A4] hover:underline cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" />

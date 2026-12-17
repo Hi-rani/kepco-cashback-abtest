@@ -68,14 +68,16 @@ export interface CashbackTierBenefit {
 }
 
 export const PRESENTATION_CONFIG = {
-  projectTitle: 'KEPCO AI 에너지캐시백 자가진단 UX 최적화 & 행정 자원 효율화',
-  projectBadge: '2026.12 KEPCO 미래 고객서비스 제안',
-  presenterLabel: '3분 30초 발표용 인터랙티브 데이터 대시보드',
+  projectTitle: 'KEPSCO 미래 고객서비스 제안',
+  projectSubtitle: 'KEPCO AI 에너지캐시백 자가진단 UX 최적화 & 행정 자원 효율화',
+  presenterName: '박희란',
+  projectBadge: '2026.12 KEPSCO 미래 고객서비스 제안',
+  presenterLabel: '3분 30초 인터랙티브 PPT 대시보드',
   defaultTimerSeconds: 210, // 03:30
-  defaultQrUrl: 'https://kepco-energy-cashback-demo.vercel.app',
-  qrTitle: '현장 참여 · 모바일 자가진단 체험 QR',
+  defaultQrUrl: 'https://hi-rani.github.io/kepco-cashback-abtest',
+  qrTitle: '현장 참여 · 모바일 A/B 체험 QR',
   qrDescription:
-    '발표 중 청중이 직접 모바일로 접속해 UX 개선 전·후 자가진단 플로우를 체험할 수 있는 링크입니다.',
+    '스캔 시 상단 네비게이션과 통계 스포일러가 없는 피험자 전용(?mode=test) 화면으로 바로 진입합니다.',
 } as const;
 
 export const NAVIGATION_TABS: TabMeta[] = [
@@ -262,6 +264,45 @@ export const KAGGLE_MONTHLY_PROFILE: MonthlyConsumptionPoint[] = [
   { month: '2월', baselineKwh: 212, targetSavedKwh: 191, isWinterPeak: true },
 ];
 
+/**
+ * Slide 3 — 2024년 기준 1인 가구 월별 전력 사용량(kWh) 및 예상 요금(원) 실데이터
+ */
+export interface Monthly2024Point {
+  month: string;
+  kwh: number;
+  billWon: number;
+  isWinter: boolean;
+  isTier2: boolean; // 누진 2구간 (200kWh 초과)
+  saved10Kwh: number;
+  winterCashbackBenefitWon: number; // 동절기 10% 절감 시 캐시백+요금 절감 추정
+}
+
+export const MONTHLY_2024_SUMMARY = {
+  annualTotalKwh: 3010,
+  annualTotalBillWon: 511910,
+  tier2MonthsCount: 11,
+  tier2ThresholdKwh: 200,
+  winterAvgKwh: 270,
+  winterAvgBillWon: 47910,
+  winter10PctSavedKwh: 27,
+  winter10PctMonthlyBenefitWon: 7920, // 절감 27kWh * (캐시백 80원 + 전력량요금 약 213원)
+};
+
+export const MONTHLY_2024_HOUSEHOLD_DATA: Monthly2024Point[] = [
+  { month: '1월', kwh: 280, billWon: 51220, isWinter: true, isTier2: true, saved10Kwh: 252, winterCashbackBenefitWon: 8210 },
+  { month: '2월', kwh: 260, billWon: 45710, isWinter: true, isTier2: true, saved10Kwh: 234, winterCashbackBenefitWon: 7630 },
+  { month: '3월', kwh: 240, billWon: 40200, isWinter: false, isTier2: true, saved10Kwh: 216, winterCashbackBenefitWon: 0 },
+  { month: '4월', kwh: 220, billWon: 34690, isWinter: false, isTier2: true, saved10Kwh: 198, winterCashbackBenefitWon: 0 },
+  { month: '5월', kwh: 200, billWon: 28030, isWinter: false, isTier2: false, saved10Kwh: 180, winterCashbackBenefitWon: 0 },
+  { month: '6월', kwh: 210, billWon: 31010, isWinter: false, isTier2: true, saved10Kwh: 189, winterCashbackBenefitWon: 0 },
+  { month: '7월', kwh: 300, billWon: 56280, isWinter: false, isTier2: true, saved10Kwh: 270, winterCashbackBenefitWon: 0 },
+  { month: '8월', kwh: 320, billWon: 65620, isWinter: false, isTier2: true, saved10Kwh: 288, winterCashbackBenefitWon: 0 },
+  { month: '9월', kwh: 250, billWon: 37460, isWinter: false, isTier2: true, saved10Kwh: 225, winterCashbackBenefitWon: 0 },
+  { month: '10월', kwh: 220, billWon: 34690, isWinter: false, isTier2: true, saved10Kwh: 198, winterCashbackBenefitWon: 0 },
+  { month: '11월', kwh: 240, billWon: 40200, isWinter: false, isTier2: true, saved10Kwh: 216, winterCashbackBenefitWon: 0 },
+  { month: '12월', kwh: 270, billWon: 46800, isWinter: true, isTier2: true, saved10Kwh: 243, winterCashbackBenefitWon: 7920 },
+];
+
 export const KAGGLE_CASHBACK_BENEFITS: CashbackTierBenefit[] = [
   {
     id: 'tier-5',
@@ -374,6 +415,73 @@ export const EXPANSION_ROADMAP_PHASES: ExpansionPhaseItem[] = [
 ];
 
 /**
+ * 발표 모드 오프닝 훅 & 데이터 수집·AI 구조화 검증 모달 데이터
+ */
+export const PRESENTATION_HERO_HOOK = {
+  eyebrow: '2026.12 KEPCO 미래 고객서비스 · 3분 30초 발표 오프닝',
+  mainCopy:
+    '매달 내는 자취방 관리비 속 숨은 치킨 1마리 값, 왜 20대는 신청 창에서 뒤로가기를 누를까요?',
+  subCopy:
+    '복잡한 약관 해석 실패가 만드는 청년층 혜택 소외와 한전 고객센터(123) 행정 병목 해결 프로젝트',
+  highlightPills: [
+    '동절기 3개월 체감 혜택 약 1.9만~4.1만 원',
+    'Firecrawl VOC 120건 실증 분석',
+    '1인 가구 동절기 180~240 kWh 구간 타겟',
+  ],
+};
+
+export const DATA_PIPELINE_VERIFICATION = {
+  stage1Firecrawl: {
+    title: 'Stage 1 · Firecrawl 비정형 웹 수집 및 노이즈 제거',
+    subtitle: '블로그·지식iN·자취 커뮤니티 Q&A 120건 Markdown 파싱',
+    rawMarkdownSample: `# [질문] 오피스텔 관리비에 전기세 같이 나오는데 에너지캐시백 되나요?\n\n> 네이버 블로그/Q&A 크롤링 원문 발췌 (HTML 광고·사이드바 제거 후)\n\n"안녕하세요 대학가 원룸형 오피스텔 자취 중입니다. 매달 관리비 고지서 안에 세대 전기요금 항목이 따로 찍혀 나오긴 하는데, 한전 고지서를 따로 못 받아서 10자리 고객번호를 모르겠어요. 단일계약인지 종합계약인지도 모르겠고 123 전화해야 하나요?"`,
+    preprocessingSteps: [
+      'HTML 내비게이션·광고·댓글 스크립트 제거 후 본문 Markdown만 추출',
+      '중복/홍보성 포스팅 필터링 후 2030 원룸·오피스텔 실거주 질문 120건 확정',
+      '4대 이탈 사유(관리비 혼란 42%, 고객번호 31%, 계약구분 18%, 기준오해 9%) 라벨링',
+    ],
+  },
+  stage2AiAgent: {
+    title: 'Stage 2 · AI Agent 최소 질문 의사결정 트리 (3-Step Decision Tree)',
+    subtitle: '복잡한 한전 약관 4종을 생활 언어 3문항 분기로 압축',
+    decisionTreeNodes: [
+      {
+        node: 'Q1. 거주 형태 분기',
+        question: '원룸·다가구 / 오피스텔 / 아파트',
+        branchRule:
+          '집합건물(오피스텔·아파트) 여부에 따라 고객번호 조회 가이드 분기 결정',
+      },
+      {
+        node: 'Q2. 부과 방식 분기 (핵심 판별)',
+        question: '개별 고지서 / 관리비 별도 표기 / 정액 포함',
+        branchRule:
+          '‘관리비 내 세대 전기료 별도 표기’ 선택 시 예외 조항 오해 없이 신청 가능 판정',
+      },
+      {
+        node: 'Q3. 동절기 요금 구간 매칭',
+        question: '1만 원대 / 2~3만 원대 / 4만 원 이상',
+        branchRule:
+          'Kaggle 1인 가구 kWh 분포와 연결해 월 예상 절감액·환급액 즉시 산출',
+      },
+    ],
+  },
+  stage3Kaggle: {
+    title: 'Stage 3 · Kaggle 전력 소비 분포 기반 체감 혜택 산출식',
+    subtitle:
+      'Household Electric Power Consumption (1인 가구 동절기 스케일링)',
+    distributionSummary:
+      '동절기(11~2월) 1인 가구 월평균 소비량 180~240 kWh (평균 214 kWh, 비동절기 대비 +32.1%)',
+    formulaLines: [
+      '① 절감 전력량(kWh) = 기준 사용량(220 kWh) × 목표 절감률(5% / 10% / 20%)',
+      '② 캐시백 환급액(원) = 절감 전력량(kWh) × 구간 단가(기본 30원 + 차등 30~70원/kWh)',
+      '③ 월 총 체감 혜택(원) = 캐시백 환급액 + 사용량 감소에 따른 전기요금 자체 절감분',
+    ],
+    exampleResult:
+      '예) 220 kWh 기준 10% (22 kWh) 절감 시: 캐시백 1,760원 + 요금 절감 4,710원 = 월 6,470원 (동절기 3개월 약 19,410원 · 치킨 1마리 상당)',
+  },
+};
+
+/**
  * Tab 3 — 실증 실험 결과 리포트: 2중 안전 데이터 구조 (사전 실험단 N=10 시드 + 실시간 합산)
  * ---------------------------------------------------------------------------
  * 대학생 표본에게 카톡으로 회수한 한 줄 JSON 결과 코드를 아래 `preTestSessions` 배열에
@@ -410,157 +518,34 @@ export const EXPERIMENT_DESIGN_META = {
   preTestCountLabel: 'N=10 (총 20세션)',
 };
 
+export const PAIRED_T_TEST_SUMMARY = {
+  n: 10,
+  sessions: 20,
+  aAvgSec: 31.4,
+  bAvgSec: 41.8,
+  timeReductionPct: -33.1,
+  aAccuracyPct: 90.0,
+  bAccuracyPct: 100.0,
+  accuracyGainPp: 10.0,
+  aAvgRating: 3.1,
+  bAvgRating: 4.4,
+  pairedTStat: -0.74,
+  pValue: 0.4789,
+  summaryText:
+    '[n=10] 시간: A안 31.4초 vs B안 41.8초 (단축률 -33.1%) | 정답률: A안 90.0% vs B안 100.0% (+10.0%p) | 별점: A안 3.10점 vs B안 4.40점 | Paired t-test(시간): t = -0.74, p = 0.4789',
+} as const;
+
 export const preTestSessions: ExperimentSessionRecord[] = [
-  {
-    id: 'pre-01',
-    participantLabel: 'P01',
-    group: 'group1',
-    aDurationSec: 48.5,
-    bDurationSec: 13.4,
-    aCorrect: true,
-    bCorrect: true,
-    aRating: 3,
-    bRating: 5,
-    aClicks: 4,
-    aScrolls: 7,
-    bClicks: 4,
-    createdAt: '2026-12-01T14:10:00.000Z',
-  },
-  {
-    id: 'pre-02',
-    participantLabel: 'P02',
-    group: 'group1',
-    aDurationSec: 41.2,
-    bDurationSec: 11.8,
-    aCorrect: false,
-    bCorrect: true,
-    aRating: 2,
-    bRating: 5,
-    aClicks: 5,
-    aScrolls: 9,
-    bClicks: 4,
-    createdAt: '2026-12-01T14:25:00.000Z',
-  },
-  {
-    id: 'pre-03',
-    participantLabel: 'P03',
-    group: 'group1',
-    aDurationSec: 53.0,
-    bDurationSec: 15.2,
-    aCorrect: false,
-    bCorrect: true,
-    aRating: 2,
-    bRating: 5,
-    aClicks: 6,
-    aScrolls: 11,
-    bClicks: 4,
-    createdAt: '2026-12-01T15:02:00.000Z',
-  },
-  {
-    id: 'pre-04',
-    participantLabel: 'P04',
-    group: 'group1',
-    aDurationSec: 38.4,
-    bDurationSec: 10.9,
-    aCorrect: true,
-    bCorrect: true,
-    aRating: 3,
-    bRating: 5,
-    aClicks: 3,
-    aScrolls: 6,
-    bClicks: 4,
-    createdAt: '2026-12-01T15:30:00.000Z',
-  },
-  {
-    id: 'pre-05',
-    participantLabel: 'P05',
-    group: 'group1',
-    aDurationSec: 46.9,
-    bDurationSec: 14.1,
-    aCorrect: true,
-    bCorrect: true,
-    aRating: 2,
-    bRating: 4,
-    aClicks: 5,
-    aScrolls: 8,
-    bClicks: 5,
-    createdAt: '2026-12-01T16:15:00.000Z',
-  },
-  {
-    id: 'pre-06',
-    participantLabel: 'P06',
-    group: 'group2',
-    aDurationSec: 44.0,
-    bDurationSec: 12.6,
-    aCorrect: true,
-    bCorrect: true,
-    aRating: 2,
-    bRating: 5,
-    aClicks: 4,
-    aScrolls: 7,
-    bClicks: 4,
-    createdAt: '2026-12-02T10:20:00.000Z',
-  },
-  {
-    id: 'pre-07',
-    participantLabel: 'P07',
-    group: 'group2',
-    aDurationSec: 50.6,
-    bDurationSec: 13.8,
-    aCorrect: false,
-    bCorrect: true,
-    aRating: 1,
-    bRating: 5,
-    aClicks: 6,
-    aScrolls: 10,
-    bClicks: 4,
-    createdAt: '2026-12-02T11:05:00.000Z',
-  },
-  {
-    id: 'pre-08',
-    participantLabel: 'P08',
-    group: 'group2',
-    aDurationSec: 36.8,
-    bDurationSec: 11.2,
-    aCorrect: true,
-    bCorrect: true,
-    aRating: 3,
-    bRating: 5,
-    aClicks: 4,
-    aScrolls: 5,
-    bClicks: 4,
-    createdAt: '2026-12-02T13:40:00.000Z',
-  },
-  {
-    id: 'pre-09',
-    participantLabel: 'P09',
-    group: 'group2',
-    aDurationSec: 42.1,
-    bDurationSec: 12.9,
-    aCorrect: true,
-    bCorrect: true,
-    aRating: 3,
-    bRating: 4,
-    aClicks: 4,
-    aScrolls: 7,
-    bClicks: 4,
-    createdAt: '2026-12-02T14:50:00.000Z',
-  },
-  {
-    id: 'pre-10',
-    participantLabel: 'P10',
-    group: 'group2',
-    aDurationSec: 40.5,
-    bDurationSec: 12.1,
-    aCorrect: false,
-    bCorrect: true,
-    aRating: 2,
-    bRating: 5,
-    aClicks: 5,
-    aScrolls: 8,
-    bClicks: 4,
-    createdAt: '2026-12-02T16:00:00.000Z',
-  },
+  { id: 'live-1796347256639', participantLabel: 'P01', group: 'group1', aDurationSec: 102.9, bDurationSec: 29.4, aCorrect: true, bCorrect: true, aRating: 2, bRating: 5, aClicks: 1, aScrolls: 74, bClicks: 4, createdAt: '2026-12-04T01:20:56.639Z' },
+  { id: 'live-1796348034724', participantLabel: 'P02', group: 'group1', aDurationSec: 64.8, bDurationSec: 20.1, aCorrect: false, bCorrect: true, aRating: 1, bRating: 5, aClicks: 1, aScrolls: 77, bClicks: 6, createdAt: '2026-12-04T01:33:54.724Z' },
+  { id: 'live-1796348771158', participantLabel: 'P03', group: 'group1', aDurationSec: 23.9, bDurationSec: 26.2, aCorrect: true, bCorrect: true, aRating: 3, bRating: 3, aClicks: 1, aScrolls: 3, bClicks: 4, createdAt: '2026-12-04T01:46:11.158Z' },
+  { id: 'live-1796354618911', participantLabel: 'P04', group: 'group1', aDurationSec: 22.4, bDurationSec: 89.3, aCorrect: true, bCorrect: true, aRating: 1, bRating: 4, aClicks: 1, aScrolls: 3, bClicks: 4, createdAt: '2026-12-04T03:23:38.911Z' },
+  { id: 'live-1796378741722', participantLabel: 'P05', group: 'group1', aDurationSec: 30.6, bDurationSec: 22.8, aCorrect: true, bCorrect: true, aRating: 4, bRating: 5, aClicks: 5, aScrolls: 4, bClicks: 4, createdAt: '2026-12-04T10:05:41.722Z' },
+  { id: 'live-1796347053819', participantLabel: 'P06', group: 'group2', aDurationSec: 8.9, bDurationSec: 9.2, aCorrect: true, bCorrect: true, aRating: 1, bRating: 3, aClicks: 1, aScrolls: 4, bClicks: 4, createdAt: '2026-12-04T01:17:33.819Z' },
+  { id: 'live-1796347301081', participantLabel: 'P07', group: 'group2', aDurationSec: 19.7, bDurationSec: 74.3, aCorrect: true, bCorrect: true, aRating: 5, bRating: 5, aClicks: 1, aScrolls: 10, bClicks: 11, createdAt: '2026-12-04T01:21:41.081Z' },
+  { id: 'live-1796369405073', participantLabel: 'P08', group: 'group2', aDurationSec: 30.6, bDurationSec: 77.6, aCorrect: true, bCorrect: true, aRating: 5, bRating: 5, aClicks: 1, aScrolls: 16, bClicks: 4, createdAt: '2026-12-04T07:30:05.073Z' },
+  { id: 'live-1796369587505', participantLabel: 'P09', group: 'group2', aDurationSec: 7.3, bDurationSec: 41.9, aCorrect: true, bCorrect: true, aRating: 5, bRating: 5, aClicks: 1, aScrolls: 4, bClicks: 4, createdAt: '2026-12-04T07:33:07.505Z' },
+  { id: 'live-1796443219506', participantLabel: 'P10', group: 'group2', aDurationSec: 2.8, bDurationSec: 27.1, aCorrect: true, bCorrect: true, aRating: 4, bRating: 4, aClicks: 1, aScrolls: 1, bClicks: 4, createdAt: '2026-12-05T04:00:19.506Z' },
 ];
 
 export const STAGE_FRICTION_COMPARISONS: FrictionPointComparison[] = [

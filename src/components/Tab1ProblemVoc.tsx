@@ -35,8 +35,10 @@ import {
   KAGGLE_POWER_META,
   KAGGLE_MONTHLY_PROFILE,
   KAGGLE_CASHBACK_BENEFITS,
+  PRESENTATION_HERO_HOOK,
   type SummaryCardItem,
 } from '../data/analysisData';
+import { DataPipelineModal } from './DataPipelineModal';
 
 const SUMMARY_CARD_STYLES: Record<
   SummaryCardItem['tone'],
@@ -75,11 +77,18 @@ const SUMMARY_CARD_STYLES: Record<
   },
 };
 
-export function Tab1ProblemVoc() {
+interface Tab1ProblemVocProps {
+  presentationMode?: boolean;
+}
+
+export function Tab1ProblemVoc({
+  presentationMode = false,
+}: Tab1ProblemVocProps) {
   const [selectedReasonRank, setSelectedReasonRank] = useState<number | null>(
     null
   );
   const [selectedBenefitId, setSelectedBenefitId] = useState<string>('tier-10');
+  const [isPipelineOpen, setIsPipelineOpen] = useState<boolean>(false);
 
   const activeReason =
     FIRECRAWL_DROPOFF_REASONS.find((r) => r.rank === selectedReasonRank) ??
@@ -91,13 +100,46 @@ export function Tab1ProblemVoc() {
 
   return (
     <div className="space-y-6">
+      {/* 발표 모드 전용: 오프닝 훅 풀폭 히어로 배너 */}
+      {presentationMode && (
+        <section
+          aria-label="발표 오프닝 훅"
+          className="rounded-2xl border border-[#0052A4]/30 bg-[#0F172A] p-6 text-white shadow-md sm:p-8"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0052A4] px-3 py-1 text-xs font-bold text-white">
+              <Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />
+              {PRESENTATION_HERO_HOOK.eyebrow}
+            </span>
+          </div>
+          <h2 className="mt-4 text-2xl leading-snug font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+            “{PRESENTATION_HERO_HOOK.mainCopy}”
+          </h2>
+          <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-300 sm:text-lg">
+            {PRESENTATION_HERO_HOOK.subCopy}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {PRESENTATION_HERO_HOOK.highlightPills.map((pill) => (
+              <span
+                key={pill}
+                className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-[#38BDF8] sm:text-sm"
+              >
+                {pill}
+              </span>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* 1. 상단 핵심 요약 카드 3개 (Bento Grid) */}
       <section aria-labelledby="bento-summary-heading">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2
               id="bento-summary-heading"
-              className="text-base font-bold text-[#0F172A] sm:text-lg"
+              className={`font-bold text-[#0F172A] ${
+                presentationMode ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'
+              }`}
             >
               핵심 문제 정의 (Problem Statement)
             </h2>
@@ -106,10 +148,20 @@ export function Tab1ProblemVoc() {
               전이 구조를 데이터로 진단합니다.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
-            <span className="h-2 w-2 rounded-full bg-[#10B981]" />
-            Tab 1 · 문제 정의 &amp; VOC 근거
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsPipelineOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#0052A4]/30 bg-[#0052A4]/5 px-3 py-1.5 text-xs font-bold text-[#0052A4] transition-colors hover:bg-[#0052A4] hover:text-white cursor-pointer"
+            >
+              <Database className="h-3.5 w-3.5" />
+              <span>데이터 수집 &amp; AI 구조화 근거 보기</span>
+            </button>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+              <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+              Tab 1 · 문제 정의 &amp; VOC 근거
+            </span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
@@ -143,7 +195,9 @@ export function Tab1ProblemVoc() {
 
                   <div className="mt-2.5 flex items-baseline gap-2">
                     <span
-                      className={`tabular-nums text-2xl font-extrabold tracking-tight ${style.metricColor}`}
+                      className={`tabular-nums font-extrabold tracking-tight ${
+                        presentationMode ? 'text-3xl sm:text-4xl' : 'text-2xl'
+                      } ${style.metricColor}`}
                     >
                       {card.headlineMetric}
                     </span>
@@ -246,8 +300,12 @@ export function Tab1ProblemVoc() {
                 <YAxis
                   type="category"
                   dataKey="shortLabel"
-                  width={136}
-                  tick={{ fill: '#0F172A', fontSize: 11, fontWeight: 600 }}
+                  width={presentationMode ? 156 : 136}
+                  tick={{
+                    fill: '#0F172A',
+                    fontSize: presentationMode ? 13 : 11,
+                    fontWeight: 600,
+                  }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -700,6 +758,11 @@ export function Tab1ProblemVoc() {
           </div>
         </div>
       </section>
+
+      <DataPipelineModal
+        isOpen={isPipelineOpen}
+        onClose={() => setIsPipelineOpen(false)}
+      />
     </div>
   );
 }

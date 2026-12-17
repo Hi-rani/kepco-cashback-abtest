@@ -83,7 +83,13 @@ const PHASE_STYLES: Record<
   },
 };
 
-export function Tab4RoiSimulator() {
+interface Tab4RoiSimulatorProps {
+  presentationMode?: boolean;
+}
+
+export function Tab4RoiSimulator({
+  presentationMode = false,
+}: Tab4RoiSimulatorProps) {
   const [liveSessions, setLiveSessions] = useState<ExperimentSessionRecord[]>(
     () => loadLiveExperimentSessions()
   );
@@ -470,7 +476,11 @@ export function Tab4RoiSimulator() {
                 <PhoneOff className="h-4 w-4" />
                 <span>연간 감축 민원 콜</span>
               </div>
-              <div className="mt-2 tabular-nums text-2xl font-extrabold tracking-tight text-[#0F172A]">
+              <div
+                className={`mt-2 tabular-nums font-extrabold tracking-tight text-[#0F172A] ${
+                  presentationMode ? 'text-3xl sm:text-4xl' : 'text-2xl'
+                }`}
+              >
                 {Math.round(animatedReducedCalls).toLocaleString()}
                 <span className="ml-1 text-sm font-bold text-slate-500">
                   건
@@ -490,7 +500,11 @@ export function Tab4RoiSimulator() {
                 <Clock className="h-4 w-4" />
                 <span>절감 상담 인력 시간</span>
               </div>
-              <div className="mt-2 tabular-nums text-2xl font-extrabold tracking-tight text-[#0F172A]">
+              <div
+                className={`mt-2 tabular-nums font-extrabold tracking-tight text-[#0F172A] ${
+                  presentationMode ? 'text-3xl sm:text-4xl' : 'text-2xl'
+                }`}
+              >
                 {Math.round(animatedSavedHours).toLocaleString()}
                 <span className="ml-1 text-sm font-bold text-slate-500">
                   시간
@@ -506,7 +520,11 @@ export function Tab4RoiSimulator() {
                 <Wallet className="h-4 w-4" />
                 <span>연간 행정 예산 절감</span>
               </div>
-              <div className="mt-2 tabular-nums text-2xl font-extrabold tracking-tight text-[#0052A4]">
+              <div
+                className={`mt-2 tabular-nums font-extrabold tracking-tight text-[#0052A4] ${
+                  presentationMode ? 'text-3xl sm:text-4xl' : 'text-2xl'
+                }`}
+              >
                 {formatManWon(animatedBudgetWon)}
               </div>
               <div className="mt-1 tabular-nums text-[11px] font-bold text-[#0F172A]">

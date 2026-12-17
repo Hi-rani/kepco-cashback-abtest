@@ -30,3 +30,18 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes slideFade {
+  from {
+    opacity: 0.45;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideFade {
+  animation: slideFade 180ms ease-out;
+}

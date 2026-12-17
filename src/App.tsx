@@ -149,12 +149,7 @@ export function App() {
   const renderSlide = () => {
     switch (currentSlide) {
       case 0:
-        return (
-          <Slide1Cover
-            onNextSlide={() => setCurrentSlide(1)}
-            onJumpToSlide={(idx) => setCurrentSlide(idx)}
-          />
-        );
+        return <Slide1Cover onJumpToSlide={(idx) => setCurrentSlide(idx)} />;
       case 1:
         return <Slide2ProblemVoc />;
       case 2:
@@ -168,12 +163,7 @@ export function App() {
       case 6:
         return <Slide7Vision />;
       default:
-        return (
-          <Slide1Cover
-            onNextSlide={() => setCurrentSlide(1)}
-            onJumpToSlide={(idx) => setCurrentSlide(idx)}
-          />
-        );
+        return <Slide1Cover onJumpToSlide={(idx) => setCurrentSlide(idx)} />;
     }
   };
 

@@ -69,7 +69,7 @@ export interface CashbackTierBenefit {
 
 export const PRESENTATION_CONFIG = {
   projectTitle: 'KEPSCO 미래 고객서비스 제안',
-  projectSubtitle: 'KEPCO AI 에너지캐시백 자가진단 UX 최적화 & 행정 자원 효율화',
+  projectSubtitle: 'KEPCO 에너지캐시백 자가진단 UX 최적화 & 행정 자원 효율화',
   presenterName: '박희란',
   projectBadge: '2026.12 KEPSCO 미래 고객서비스 제안',
   presenterLabel: '3분 30초 인터랙티브 PPT 대시보드',

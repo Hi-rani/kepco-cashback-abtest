@@ -12,7 +12,7 @@ export function Slide4AbCompare() {
             SLIDE 4 · 라이브 A/B 비교 체험장 (50:50 시연)
           </span>
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0F172A] lg:text-3xl">
-            현행 약관(A안) vs AI 3-Step 자가진단 UX(B안) 실시간 비교
+            현행 약관(A안) vs 3-Step 자가진단 UX(B안) 비교
           </h2>
         </div>
 

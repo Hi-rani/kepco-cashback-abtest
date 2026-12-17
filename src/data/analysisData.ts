@@ -385,7 +385,7 @@ export const EXPANSION_ROADMAP_PHASES: ExpansionPhaseItem[] = [
     title: '카카오 알림톡 경량 웹뷰 즉시 결합',
     subtitle: '별도 네이티브 앱 개발 비용 Zero',
     description:
-      "한전 'AI 전기요금 안심 알리미' 카카오 알림톡 하단에 경량 웹뷰(Web-view) 자가진단 링크를 즉시 연결해, 고지서 확인 직후 원클릭 자격 진단·신청 전환을 유도합니다.",
+      "한전 '전기요금 안심 알리미' 카카오 알림톡 하단에 경량 웹뷰(Web-view) 자가진단 링크를 즉시 연결해, 고지서 확인 직후 원클릭 자격 진단·신청 전환을 유도합니다.",
     targetChannel: '카카오 알림톡 · 한전ON 모바일 웹뷰',
     coreBenefit: '개발 공수 최소화 · 즉각적 123 문의 방어',
     tone: 'blue',

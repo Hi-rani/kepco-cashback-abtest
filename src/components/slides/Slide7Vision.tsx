@@ -54,7 +54,7 @@ export function Slide7Vision() {
           SLIDE 7 · 실용성 및 한전 전사 수평적 확장 로드맵
         </span>
         <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0F172A] lg:text-3xl">
-          경량 웹뷰 즉시 결합에서 전력 사업 전반의 AI 자가진단 표준으로
+          경량 웹뷰 즉시 결합에서 전력 사업 전반의 자가진단 표준으로
         </h2>
       </div>
 

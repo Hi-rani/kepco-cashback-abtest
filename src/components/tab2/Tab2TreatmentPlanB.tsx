@@ -171,7 +171,7 @@ export function Tab2TreatmentPlanB({
             B안 (Treatment)
           </span>
           <span className="text-xs font-semibold text-[#0F172A]">
-            AI 에이전트 3단계 스와이프 자가진단
+            3단계 자가진단
           </span>
         </div>
 
